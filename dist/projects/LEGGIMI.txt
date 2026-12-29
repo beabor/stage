@@ -1,0 +1,2 @@
+Metti qui le immagini dei progetti (jpg, png o webp, larghezza consigliata 1600 px, formato 8:5).
+Poi scrivi il nome nel campo `image` del progetto in src/data/profile.ts, es. 'projects/biomethane.png'
