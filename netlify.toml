@@ -1,0 +1,6 @@
+# Netlify legge questo file da solo: a ogni modifica su GitHub ricostruisce e pubblica il sito
+[build]
+  command = "npm run build"
+  publish = "dist"
+[build.environment]
+  NODE_VERSION = "22"

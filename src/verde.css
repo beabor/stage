@@ -1,12 +1,5 @@
 /* ---------- Stile "verde": impaginazione di galleria, bianco con verdi bottiglia e neon ---------- */
-.molecule { color: var(--accent); }
-.molecule canvas { display: block; width: 100%; aspect-ratio: 1; }
-.molecule figcaption { font-size: 14px; text-align: center; margin-top: 4px; }
-.for-band > .molecule { flex: 0 1 380px; }
-.company.wrap { position: relative; }
-.company > .molecule { position: absolute; right: 0; top: clamp(20px, 3vw, 48px); width: min(30%, 380px); }
 .styles { max-width: calc(100vw - 32px); overflow-x: auto; }
-[data-layout='galleria'] .for-band .molecule { color: #f28d64; }
 
 :root[data-style='verde'] {
   --ink: #06180f; --muted: #4d5f54; --line: #d5e0d7; --accent: #12743a; --deep: #0b4a2b; --neon: #a8f56b;
@@ -14,23 +7,53 @@
   --glyph-hot: rgba(255, 255, 255, .6); --glyph-cold: rgba(6, 60, 32, .4);
 }
 [data-style='verde'] {
-  /* titoli: dal nero al verde acceso, come una bottiglia in controluce */
-  h1 { background: linear-gradient(180deg, #04140c 4%, #0b4a2b 42%, #1c8c43 74%, #55c23c 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .06em .1em 0; width: fit-content; }
-  .hero h1 { padding-bottom: .02em; }
-  h2, .name { color: var(--deep); }
+  /* titoli in verde bottiglia, senza maiuscole ne sfumature */
+  h1, h2, .name { color: var(--deep); }
+  .page > h1, .head h1, .page > .wrap > h1, .resume h1 { font-size: clamp(32px, 3.6vw, 50px); line-height: 1.05; letter-spacing: -0.035em; text-transform: none; margin-left: 0; }
+  .hero { padding-block: clamp(40px, 5vw, 76px) clamp(40px, 5vw, 68px); align-items: start; }
+  /* il nome riempie sempre la larghezza del suo riquadro: per rimpicciolirlo abbassare 25.6cqw */
+  .hero h1 { container-type: inline-size; width: 100%; max-width: none; margin-left: 0; letter-spacing: -0.045em; text-transform: none; }
+  .hero h1 span { font-size: 25.6cqw; line-height: .92; margin-left: -0.066em; white-space: nowrap; }
+  .hero .facts { margin-top: clamp(36px, 4.5vw, 60px); } .hero .facts > div { border-color: var(--line); }
+  .btn, .filters button, .cover, .plot, .resume img, .detail figure img, .langs { border-radius: 4px; }
   .btn.main { background: var(--deep); border-color: var(--deep); color: #fff; }
-  .btn.main:hover, .btn:hover { background: var(--neon); border-color: var(--ink); color: var(--ink); }
+  .btn:hover { background: var(--r0); color: var(--deep); } .btn.main:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .filters { gap: 8px; } .filters button { border-color: var(--line); } .filters button + button { margin-left: 0; } .filters button:hover { border-color: var(--deep); }
+  [aria-pressed='true'] { background: var(--deep) !important; color: #fff !important; }
+  header, .band.tint { border-color: var(--line); }
+  .band.tint { background: #f6f9f5; }
+  .tint.page { background: var(--bg); }
+  .langs { border-color: var(--line); }
+  .plot, .cover, .detail .cover, .detail figure img { border-color: var(--line); }
+  img.cover { filter: none; mix-blend-mode: normal; background: #fff; }
+  .skills > div { border-top: 1px solid var(--line); }
   .card:hover h3 a { color: var(--accent); }
-  .next:hover { background: var(--neon); color: var(--ink); }
-  .band:has(> .for-band):not(.tint) { background: #050806; color: #f3f8ef; }
-  .band > .for-band h2 { color: var(--neon); }
-  .band > .for-band .btn.main { background: var(--neon); border-color: var(--neon); color: #06180f; }
-  .band > .for-band .btn.main:hover { background: #fff; border-color: #fff; color: #06180f; }
-  .band > .for-band .molecule { color: var(--neon); }
-  footer { background: linear-gradient(180deg, #050806 0 48%, #33443a 76%, var(--neon) 100%); color: #f3f8ef; padding-bottom: 190px; border-top: 0; }
-  ::selection { background: var(--neon); color: var(--ink); }
+  .next { border-top: 1px solid var(--line); } .next:hover { background: #f6f9f5; color: var(--deep); }
+  .resume img { box-shadow: 0 6px 24px rgb(6 24 15 / .1); border: 1px solid var(--line); }
+  .timeline li::before { width: 9px; height: 9px; top: 9px; border-radius: 50%; } .timeline li::after { left: 4px; background: var(--line); }
+  .band:has(> .for-band):not(.tint) { background: #f6f9f5; color: var(--ink); border-top: 1px solid var(--line); }
+  .band > .for-band h2 { font-size: clamp(26px, 3vw, 40px); line-height: 1.05; letter-spacing: -0.035em; }
+  .band > .for-band .btn.main { background: var(--deep); border-color: var(--deep); color: #fff; } .band > .for-band .note { color: var(--muted); }
+  footer { background: #0a2c1b; color: #eef5ec; padding: 44px 0 52px; border-top: 0; font-size: 15px; }
+  ::selection { background: var(--r1); color: var(--ink); }
 }
-@media (max-width: 1080px) { .company > .molecule { position: static; width: min(100%, 320px); margin: 28px auto 0; } }
-@media (max-width: 860px) { .for-band > .molecule { flex: 1 1 100%; max-width: 340px; margin-inline: auto; } }
-@media (forced-colors: active) { [data-style='verde'] h1 { color: CanvasText; background: none; } }
-@media (max-width: 600px) { [data-layout='galleria'] :is(.page > h1, .head h1, .page > .wrap > h1, .resume h1) { font-size: 12.4vw; max-width: 100%; } }
+
+/* titoli e parole chiave in grassetto deciso */
+:root[data-style='verde'] { --dw: 800; }
+[data-style='verde'] {
+  h1, h2, h3, .name, .btn, .avail, b { font-weight: 800; }
+  .co-loop li, .quantities dt, .principle b, .langs button, nav .for, .for-bar, .legend b { font-weight: 750; }
+  .hero h1 span { font-size: 24.4cqw; font-weight: 850; }
+
+  /* molecole e disegni */
+  .molecule { color: var(--accent); }
+  .molecule canvas { display: block; width: 100%; aspect-ratio: 1; }
+  .molecule button { display: block; width: 100%; border: 0; background: none; padding: 0; }
+  .molecule figcaption { font-size: 14px; text-align: center; margin-top: 2px; color: var(--muted); white-space: nowrap; }
+  .hero .molecule { width: 250px; margin-top: 14px; }
+  .company { position: relative; } .company > .molecule { position: absolute; right: 0; top: clamp(20px, 3vw, 48px); width: min(28%, 350px); }
+  .with-molecule { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 24px 72px; align-items: center; }
+  .step-icon { display: block; width: 96px; } .co-loop li { align-content: center; gap: 10px; padding: 18px 10px; } .step-name .step-icon { width: 84px; margin: 0 0 8px -8px; }
+}
+@media (max-width: 1080px) { [data-style='verde'] .company > .molecule { position: static; width: min(70%, 260px); margin: 0 auto 20px; } }
+@media (max-width: 860px) { [data-style='verde'] { .with-molecule { grid-template-columns: minmax(0, 1fr); } .with-molecule .molecule { width: 220px; margin: 0 auto; } } }

@@ -1,17 +1,17 @@
-import type { Project } from '../data/profile'
+import type { Project, T } from '../data/profile'
 import { asset } from '../lib/router'
 import { useApp } from '../lib/i18n'
-import { erfc, volkersen } from '../lib/models'
+import { DIFF, gasProfile, volkersen } from '../lib/models'
 
 /** Mostra project.image se presente, altrimenti un'illustrazione disegnata qui sotto. */
 export default function Cover({ project }: { project: Project }) {
   const { t } = useApp()
   if (project.image) return <img className={`cover cover-${project.id}`} src={asset(project.image)} alt={project.imageAlt ? t(project.imageAlt) : t(project.title)} />
-  return <svg className="cover" viewBox="0 0 640 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">{art[project.lab]()}</svg>
+  return <svg className="cover" viewBox="0 0 640 400" preserveAspectRatio={project.lab === 'diffusion' || project.lab === 'methanator' ? 'xMidYMid meet' : 'xMidYMid slice'} style={{ background: 'var(--r0)' }} aria-hidden="true">{art[project.lab](t)}</svg>
 }
 const r = (i: number) => `var(--r${Math.max(0, Math.min(6, Math.round(i)))})`
 
-const art: Record<Project['lab'], () => React.ReactNode> = {
+const art: Record<Project['lab'], (t: (x: T) => string) => React.ReactNode> = {
   // scambiatore a fascio tubiero AES: A canale con coperchio, E fasciame a un passaggio, S testa flottante
   exchanger: () => {
     const zone = 334 / 7, ys = Array.from({ length: 8 }, (_, i) => 150 + i * 17.2)
@@ -98,9 +98,65 @@ const art: Record<Project['lab'], () => React.ReactNode> = {
     <path d="M106 145H545M106 212H545M106 279H545" stroke={r(3)} strokeWidth="4" />
     <rect x="250" y="38" width="96" height="32" fill={r(4)} /><rect x="400" y="48" width="60" height="22" fill={r(4)} /><path d="M0 360H640" stroke={r(6)} strokeWidth="6" />
   </>,
-  // tre profili di penetrazione
-  transport: () => <>
-    {[430, 240, 100].map((L, k) => <g key={k}>{Array.from({ length: 64 }, (_, i) => <rect key={i} x={i * 10} y={k * 134} width="10.5" height="132" fill={r(erfc((i * 10) / L) * 6)} />)}</g>)}
-    <path d="M0 133H640M0 267H640" stroke="var(--bg)" strokeWidth="8" />
-  </>,
+  // impianto ammoniaca: schema a blocchi, con il metanatore in evidenza
+  methanator: (t) => {
+    const W = 130, H = 74, X = [14, 175, 336, 497], Y = [52, 172, 292]
+    const box: [number, number, T, string][] = [
+      [0, 0, { en: 'Sulphur|removal', fr: 'Désulfu-|ration', it: 'Desolfo-|razione' }, '350–400 °C'],
+      [1, 0, { en: 'Primary|reformer', fr: 'Reformeur|primaire', it: 'Reformer|primario' }, '780–830 °C'],
+      [2, 0, { en: 'Secondary|reformer', fr: 'Reformeur|secondaire', it: 'Reformer|secondario' }, '≈ 1000 °C'],
+      [3, 0, { en: 'CO shift|(two stages)', fr: 'Conversion|du CO', it: 'Shift del CO|(due stadi)' }, '400 / 200 °C'],
+      [3, 1, { en: 'CO₂|removal', fr: 'Élimination|du CO₂', it: 'Rimozione|della CO₂' }, ''],
+      [2, 1, { en: 'Methanator', fr: 'Méthaneur', it: 'Metanatore' }, '300 → 330 °C'],
+      [1, 1, { en: 'Compressor', fr: 'Compresseur', it: 'Compressore' }, '100–250 bar'],
+      [1, 2, { en: 'Synthesis|reactor', fr: 'Réacteur|de synthèse', it: 'Reattore|di sintesi' }, '350–550 °C'],
+      [2, 2, { en: 'Cooling and|separation', fr: 'Refroidis. et|séparation', it: 'Raffredd. e|separazione' }, ''],
+    ]
+    const line = { fill: 'none', stroke: r(6), strokeWidth: 2.5, markerEnd: 'url(#am)' }
+    const lab = { fontFamily: 'var(--body)', fontSize: 14.5, fontWeight: 600, fill: r(6) }
+    return <>
+      <defs><marker id="am" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0 0L8 4L0 8Z" fill={r(6)} /></marker></defs>
+      {[0, 1, 2].map((i) => <path key={i} d={`M${X[i] + W} 89H${X[i + 1] - 1}`} {...line} />)}
+      <path d={`M${X[3] + W / 2} ${Y[0] + H}V${Y[1] - 1}`} {...line} />
+      <path d={`M${X[3]} 209H${X[2] + W + 1}`} {...line} /><path d={`M${X[2]} 209H${X[1] + W + 1}`} {...line} />
+      <path d={`M${X[1] + W / 2} ${Y[1] + H}V${Y[2] - 1}`} {...line} /><path d={`M${X[1] + W} 329H${X[2] - 1}`} {...line} />
+      <path d={`M${X[2] + W} 329H${X[3] + 24}`} {...line} />
+      <path d={`M${X[2] + W / 2} ${Y[2] + H}V386H${X[1] + W / 2}V${Y[2] + H + 1}`} {...line} strokeDasharray="6 5" />
+      <path d={`M${X[0] + W / 2} 26V${Y[0] - 1}`} {...line} /><path d={`M${X[1] + W / 2} 26V${Y[0] - 1}`} {...line} /><path d={`M${X[2] + W / 2} 26V${Y[0] - 1}`} {...line} />
+      <path d={`M${X[3] + 110} ${Y[1] + H}V268`} {...line} />
+      <g {...lab} textAnchor="middle">
+        <text x={X[0] + W / 2} y="19">CH₄</text><text x={X[1] + W / 2} y="19">H₂O</text><text x={X[2] + W / 2} y="19">{t({ en: 'Air: O₂ + N₂', fr: 'Air : O₂ + N₂', it: 'Aria: O₂ + N₂' })}</text>
+        <text x={X[3] + 110} y="284">CO₂</text>
+        <text x={X[0] + W / 2} y="325">N₂ + 3H₂</text><text x={X[0] + W / 2} y="345">⇌ 2NH₃</text>
+      </g>
+      <text x={X[3] + 30} y="336" fontFamily="var(--display)" fontWeight="800" fontSize="24" fill={r(6)}>NH₃</text>
+      {box.map(([c, l, name, temp]) => {
+        const on = temp.startsWith('300'), n = t(name).split('|'), rows = n.length + (temp ? 1 : 0), y0 = Y[l] + H / 2 - (rows - 1) * 9.5 + 5
+        return <g key={`${c}${l}`} textAnchor="middle" fontFamily="var(--body)" fill={on ? r(0) : r(6)}>
+          <rect x={X[c]} y={Y[l]} width={W} height={H} fill={on ? r(5) : r(1)} stroke={r(6)} strokeWidth="2.5" />
+          {n.map((w, i) => <text key={i} x={X[c] + W / 2} y={y0 + i * 19} fontSize="16" fontWeight="700">{w}</text>)}
+          {temp && <text x={X[c] + W / 2} y={y0 + n.length * 19} fontSize="14">{temp}</text>}
+        </g>
+      })}
+    </>
+  },
+  solar: () => <rect width="640" height="400" fill={r(3)} />,
+  plate: () => <rect width="640" height="400" fill={r(2)} />,
+  // condotto con due gas: la densità dei punti segue il profilo di diffusione dopo 10 minuti
+  diffusion: () => {
+    const rnd = (n: number) => { const q = Math.sin(n * 127.1 + 311.7) * 43758.5453; return q - Math.floor(q) }
+    const lane = (D: number, y0: number, h: number, colour: string, seed: number, R: number) => [false, true].flatMap((front) => Array.from({ length: 330 }, (_, i) => {
+      const x = rnd(i + seed), z = (x - 0.5) * 100, keep = rnd(i * 1.7 + seed + 9) < gasProfile(z, 600, D)
+      if (keep !== front) return null // prima l'azoto, poi l'idrocarburo sopra
+      return <circle key={`${seed}-${i}`} cx={50 + x * 540} cy={y0 + 12 + rnd(i * 2.3 + seed + 5) * (h - 24)} r={keep ? R : 3.4} fill={keep ? colour : r(2)} />
+    }))
+    return <>
+      <rect width="640" height="400" fill={r(0)} />
+      {([[52, DIFF.ethane, r(4), 1, 5.4], [218, DIFF.butane, r(6), 700, 7.4]] as const).map(([y, D, c, seed, R]) => <g key={y}>
+        <rect x="36" y={y} width="568" height="130" rx="64" fill={r(1)} stroke={r(6)} strokeWidth="5" />
+        {lane(D, y, 130, c, seed, R)}
+        <path d={`M320 ${y - 16}V${y + 146}`} stroke={r(6)} strokeWidth="4" strokeDasharray="9 8" />
+      </g>)}
+    </>
+  },
 }

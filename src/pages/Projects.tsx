@@ -18,8 +18,12 @@ export default function Projects() {
           {categories.map((c) => <button key={c.id} aria-pressed={cat === c.id} onClick={() => setCat(c.id)}>{t(c.label)}</button>)}
         </div>
       </div>
-      <div className="cards">{main.map((p) => <ProjectCard key={p.id} project={p} />)}</div>
-      {other.length > 0 && <div className="others"><h2>{t(ui.other)}</h2><div>{other.map((p) => <ProjectCard key={p.id} project={p} small />)}</div></div>}
+      {([[ui.selected, main], [ui.other, other]] as const).map(([title, items], i) => items.length > 0 && (
+        <div className="group" key={i}>
+          <h2>{t(title)}</h2>
+          <div className="rows">{items.map((p) => <ProjectCard key={p.id} project={p} row />)}</div>
+        </div>
+      ))}
     </section>
   )
 }

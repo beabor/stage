@@ -73,15 +73,18 @@ function Plot({ lab, p }: { lab: LabDef; p: Record<string, number> }) {
 }
 
 export default function Lab({ id }: { id: LabId }) {
+  const { t } = useApp()
+  return <section className="lab band tint"><div className="wrap"><h2>{t(ui.tryIt)}</h2><LabBox id={id} lab={labs[id]} /></div></section>
+}
+
+/** Cursori, risultati e grafico di un modello */
+export function LabBox({ id, lab }: { id: string; lab: LabDef }) {
   const { t, lang } = useApp()
-  const lab = labs[id]
   const start = useMemo(() => Object.fromEntries(lab.sliders.map((s) => [s.key, s.value])), [lab])
   const [p, setP] = useState<Record<string, number>>(start)
   const num = (v: number, d: number) => v.toLocaleString(lang, { minimumFractionDigits: d, maximumFractionDigits: d })
   return (
-    <section className="lab band tint">
-      <div className="wrap">
-        <h2>{t(ui.tryIt)}</h2>
+    <div className="lab">
         <h3>{t(lab.title)}</h3>
         <p className="lead">{t(lab.caption)}</p>
         <div className="lab-grid">
@@ -89,12 +92,11 @@ export default function Lab({ id }: { id: LabId }) {
             {lab.sliders.map((s) => (
               <SliderRow key={s.key} id={`${id}-${s.key}`} label={t(s.label)} value={p[s.key]} text={`${num(p[s.key], s.digits ?? 0)} ${s.unit}`} min={s.min} max={s.max} step={s.step} onChange={(v) => setP({ ...p, [s.key]: v })} />
             ))}
-            <dl className="reads">{lab.read(p).map((r, i) => <div key={i}><dt>{t(r.label)}</dt><dd>{num(r.value, r.digits)} <small>{r.unit}</small></dd></div>)}</dl>
+            <dl className="reads">{lab.read(p).map((r, i) => <div key={i}><dt>{t(r.label)}</dt><dd>{num(r.value, r.digits)} <small>{typeof r.unit === 'string' ? r.unit : t(r.unit)}</small></dd></div>)}</dl>
           </div>
           <Plot lab={lab} p={p} />
         </div>
         <p className="note">{t(lab.note ?? ui.labNote)}</p>
-      </div>
-    </section>
+    </div>
   )
 }

@@ -6,16 +6,17 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview",
-    "validate": "node --experimental-strip-types scripts/validate-tank.ts"
+    "preview": "vite preview"
   },
   "dependencies": {
     "@fontsource-variable/mona-sans": "^6.0.1",
     "@fontsource-variable/newsreader": "^6.0.1",
+    "katex": "^0.19.5",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@types/katex": "^0.16.8",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",

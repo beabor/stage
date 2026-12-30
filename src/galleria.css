@@ -7,47 +7,35 @@
 }
 [data-layout='galleria'] {
   .wrap { width: min(1400px, 100% - 2 * clamp(16px, 2.6vw, 40px)); }
-  .btn, .langs, .filters button, .cover, .plot, .steps button, .steps svg, .fit, .bar, .bar i, .resume img, .detail figure img, .styles, .styles button { border-radius: 0; }
+  .btn, .langs, .filters button, .cover, .plot, .resume img, .detail figure img, .styles, .styles button { border-radius: 0; }
   header { border-bottom-color: var(--ink); }
   .name { letter-spacing: -0.03em; }
-  .page > h1, .head h1, .page > .wrap > h1, .resume h1 { font-size: clamp(56px, 11.5vw, 172px); line-height: .84; letter-spacing: -0.06em; text-transform: uppercase; margin-left: -0.05em; }
-  .detail > h1, .company > h1 { font-size: clamp(38px, 6.4vw, 96px); line-height: .94; letter-spacing: -0.05em; text-transform: none; max-width: 16ch; margin-left: -0.03em; }
-  h2 { letter-spacing: -0.04em; }
+  .page > h1, .head h1, .page > .wrap > h1, .resume h1 { font-size: clamp(38px, 5.8vw, 84px); line-height: .9; letter-spacing: -0.06em; text-transform: uppercase; margin-left: -0.05em; }
+  .detail > h1, .company > h1 { font-size: clamp(30px, 3.7vw, 54px); line-height: 1.02; letter-spacing: -0.05em; text-transform: none; max-width: 24ch; margin-left: -0.03em; }
+  h2 { letter-spacing: -0.035em; font-size: clamp(24px, 2.4vw, 33px); }
   .btn { background: transparent; border-width: 1px; font-weight: 550; }
   .btn.main { background: var(--ink); border-color: var(--ink); color: var(--bg); }
   .btn.main:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
   .filters button { background: transparent; border-color: var(--ink); font-weight: 500; }
   .filters { gap: 0; } .filters button + button { margin-left: -1px; }
-  .plot, .steps button { border: 1px solid var(--ink); }
-  .bar { background: #e9e9e7; }
+  .plot { border: 1px solid var(--ink); }
   .band.tint { border-top: 1px solid var(--ink); }
   .band:has(> .for-band) + .band.tint { border-top: 0; }
 
   /* apertura: solo nome, presentazione e dati */
   .hero { grid-template-columns: minmax(0, 2.12fr) minmax(0, 1fr); gap: 0 32px; padding-block: clamp(28px, 4vw, 60px) clamp(48px, 6vw, 88px); }
-  .hero h1 { font-size: clamp(60px, 12.2vw, 182px); line-height: .82; letter-spacing: -0.065em; text-transform: uppercase; margin-left: -0.05em; }
+  .hero h1 { font-size: clamp(48px, 8.2vw, 122px); line-height: .82; letter-spacing: -0.065em; text-transform: uppercase; margin-left: -0.05em; }
   .hero h1 span { display: block; }
   .hero .headline { font-size: clamp(18px, 1.5vw, 22px); line-height: 1.35; margin: 0; }
   .hero .avail { font-size: clamp(17px, 1.4vw, 20px); margin-top: 12px; } .hero .actions { margin-top: 22px; gap: 10px; }
   .hero .facts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 32px; margin-top: clamp(44px, 6vw, 88px); }
   .hero .facts > div { border-color: var(--ink); }
 
-  /* simulazione in bianco, nero e grigio: nero = caldo */
-  .sim { border-top: 1px solid var(--ink); }
-  .tank {
-    --ink: #0a0a0a; --muted: #585858; --line: #d9d9d9; --accent: #0a0a0a; --deep: #0a0a0a;
-    --r0: #ffffff; --r1: #ececec; --r2: #cdcdcd; --r3: #a2a2a2; --r4: #6e6e6e; --r5: #393939; --r6: #0a0a0a;
-    --vneg: #0a0a0a; --vzero: #9c9c9c; --vpos: #ffffff;
-    --glyph-hot: rgba(255, 255, 255, .7); --glyph-cold: rgba(0, 0, 0, .45);
-    color: var(--ink);
-  }
-  .tank .btn:hover { background: #e4e4e4; color: var(--ink); }
-
   footer { border-top: 1px solid #3a3a38; }
 
   /* fascia Syntetica */
   .band:has(> .for-band):not(.tint) { background: var(--ink); color: var(--bg); }
-  .band > .for-band h2 { font-size: clamp(38px, 6vw, 88px); line-height: .92; letter-spacing: -0.055em; }
+  .band > .for-band h2 { font-size: clamp(30px, 3.9vw, 56px); line-height: .92; letter-spacing: -0.055em; }
   .band > .for-band .btn.main { background: var(--bg); border-color: var(--bg); color: var(--ink); }
   .band > .for-band .btn.main:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
   .band > .for-band .note { color: #b5b5b2; }
@@ -55,33 +43,42 @@
   /* progetti: griglia disuguale, in bianco e nero finché non ci passi sopra */
   .cover { border: 1px solid var(--ink); background: transparent; }
   img.cover { filter: grayscale(1) contrast(1.08); mix-blend-mode: multiply; transition: filter .3s; }
+  img.cover-gas-diffusion, img.cover-seawater-materials, img.cover-ammonia, img.cover-photovoltaic { filter: none; } /* a colori: in grigio gas e famiglie di materiali non si distinguono */
   svg.cover { filter: grayscale(1); transition: filter .3s; }
   .card:hover .cover, .card:focus-within .cover { filter: none; }
-  .card h3 { letter-spacing: -0.03em; font-size: 25px; } .metric b { letter-spacing: -0.03em; }
+  .card h3 { letter-spacing: -0.02em; font-size: 21px; }
   .detail .cover, .detail figure img { filter: none; border: 1px solid var(--ink); background: transparent; mix-blend-mode: multiply; }
   .timeline li::before { border-radius: 0; } .timeline li::after { background: var(--ink); width: 1px; }
 }
 @media (min-width: 861px) {
   [data-layout='galleria'] {
     .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 64px 32px; }
-    .cards > figure { grid-column: span 3; }
+    .detail > .cards { grid-template-columns: 1fr 1fr; gap: 32px; }
     .card:not(.small) .cover { aspect-ratio: auto; height: clamp(260px, 27vw, 400px); object-fit: contain; }
-    .card .cover-porous-bed, .card .cover-heat-exchanger { object-fit: cover !important; }
+    .card .cover-porous-bed, .card .cover-heat-exchanger, .card .cover-gas-diffusion, .card .cover-photovoltaic { object-fit: cover !important; }
+    .card .cover-photovoltaic { object-position: 50% 100%; }
     .card .cover-porous-bed { object-position: 89% 50%; }
     /* numero pari: largo, stretto, largo... numero dispari: il primo a tutta larghezza, poi largo, stretto */
     .cards > .card:nth-child(odd) { grid-column: span 2; }
     .cards > .card:first-child:nth-last-child(odd) { grid-column: 1 / -1; grid-template-columns: 2.12fr 1fr; gap: 32px; align-items: end; }
     .cards > .card:first-child:nth-last-child(odd) .cover { height: auto; aspect-ratio: 8 / 5; }
-    .cards > .card:first-child:nth-last-child(odd) h3 { font-size: clamp(30px, 3.4vw, 50px); letter-spacing: -0.045em; line-height: .98; margin-bottom: 14px; }
+    .cards > .card:first-child:nth-last-child(odd) h3 { font-size: clamp(25px, 2.4vw, 35px); letter-spacing: -0.045em; line-height: .98; margin-bottom: 14px; }
     .cards > .card:first-child:nth-last-child(odd) ~ .card:nth-child(even) { grid-column: span 2; }
     .cards > .card:first-child:nth-last-child(odd) ~ .card:nth-child(odd) { grid-column: span 1; }
+    /* da 4 schede in su, se pari: la prima e l'ultima a tutta larghezza */
+    .cards > .card:first-child:nth-last-child(even):nth-last-child(n+4) ~ .card:nth-child(even) { grid-column: span 2; }
+    .cards > .card:first-child:nth-last-child(even):nth-last-child(n+4) ~ .card:nth-child(odd) { grid-column: span 1; }
+    .cards > .card:first-child:nth-last-child(even):nth-last-child(n+4), .cards > .card:first-child:nth-last-child(even):nth-last-child(n+4) ~ .card:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: 2.12fr 1fr; gap: 32px; align-items: end; }
+    :is(.cards > .card:first-child:nth-last-child(even):nth-last-child(n+4), .cards > .card:first-child:nth-last-child(even):nth-last-child(n+4) ~ .card:last-child) .cover { height: auto; aspect-ratio: 8 / 5; }
+    .card img.cover-ammonia { height: auto !important; aspect-ratio: 10 / 7 !important; object-fit: contain; }
+    .card img.cover-seawater-materials { height: auto !important; aspect-ratio: 6 / 5 !important; object-fit: contain; }
+    :is(.cards > .card:first-child:nth-last-child(even):nth-last-child(n+4), .cards > .card:first-child:nth-last-child(even):nth-last-child(n+4) ~ .card:last-child) h3 { font-size: clamp(25px, 2.4vw, 35px); letter-spacing: -0.045em; line-height: .98; margin: 0 0 14px; }
   }
 }
 @media (max-width: 860px) {
   [data-layout='galleria'] {
-    .hero { grid-template-columns: minmax(0, 1fr); } .hero h1 { font-size: 17.6vw; margin-bottom: 26px; }
+    .hero { grid-template-columns: minmax(0, 1fr); } .hero h1 { font-size: 14.4vw; margin-bottom: 26px; }
     .hero .facts { grid-template-columns: 1fr 1fr; gap: 0 24px; }
-    .tank > canvas { height: 320px !important; }
     .filters { gap: 8px; } .filters button + button { margin-left: 0; }
   }
 }
