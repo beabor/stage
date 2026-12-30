@@ -50,7 +50,7 @@ export const site = {
   /** false = la pagina "For Syntetica" e tutti i suoi link spariscono */
   showCompanyPage: true,
   /** false = la pagina esiste ma nessun menu ci porta: la vede solo chi riceve il link diretto #syntetica */
-  companyLinks: false,
+  companyLinks: true,
   cv: 'cv.pdf',
   cvPreview: 'cv-preview.png',
 }
